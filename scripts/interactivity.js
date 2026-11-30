@@ -1,6 +1,6 @@
 // ========================================
 // INTERACTIVITY UPGRADE - Gabriel Krull Portfolio
-// Animações, Eye Tracker, Modo Retrô
+// Animações, Eye Tracker, Navegação
 // ========================================
 
 (function() {
@@ -44,32 +44,29 @@
     // ACTIVE NAV LINK ON SCROLL
     // ========================================
     function initActiveNavLink() {
-        const sections = document.querySelectorAll('section[id]');
+        const sections = ['inicio', 'projetos', 'sobre', 'contato']
+            .map(id => document.getElementById(id))
+            .filter(Boolean);
         const navLinks = document.querySelectorAll('.nav-link');
-        
-        if (sections.length === 0 || navLinks.length === 0) return;
-        
-        const observerOptions = {
-            threshold: 0.3,
-            rootMargin: '-100px 0px -50% 0px'
-        };
-        
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const id = entry.target.getAttribute('id');
-                    navLinks.forEach(link => {
-                        link.classList.toggle('active', link.getAttribute('href') === '#' + id);
-                    });
-                }
+
+        function update() {
+            const line = window.innerHeight * 0.4;
+            let current = 'inicio';
+            sections.forEach(section => {
+                if (section.getBoundingClientRect().top <= line) current = section.id;
             });
-        }, observerOptions);
-        
-        sections.forEach(section => {
-            observer.observe(section);
-        });
+            if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+                current = 'contato';
+            }
+            navLinks.forEach(link => {
+                link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+            });
+        }
+
+        window.addEventListener('scroll', update, { passive: true });
+        update();
     }
-    
+
     // ========================================
     // EYE TRACKER - Inspired by hancore.dev
     // ========================================
@@ -155,45 +152,6 @@
     }
     
     // ========================================
-    // RETRO MODE TOGGLE
-    // ========================================
-    function initRetroMode() {
-        const retroToggleBtn = document.getElementById('retroToggleBtn');
-        const html = document.documentElement;
-        
-        if (!retroToggleBtn) return;
-        
-        // Check saved preference
-        const savedRetro = localStorage.getItem('retroMode') === 'true';
-        if (savedRetro) {
-            html.setAttribute('data-theme', 'retro');
-            if (retroToggleBtn.querySelector('span')) {
-                retroToggleBtn.querySelector('span').textContent = '[ RETURN TO TIMELINE ]';
-            }
-        }
-        
-        retroToggleBtn.addEventListener('click', () => {
-            const currentTheme = html.getAttribute('data-theme');
-            
-            if (currentTheme === 'retro') {
-                const savedTheme = localStorage.getItem('theme') || 'light';
-                html.setAttribute('data-theme', savedTheme);
-                if (retroToggleBtn.querySelector('span')) {
-                    retroToggleBtn.querySelector('span').textContent = '[ THERE IS ANOTHER TIMELINE ]';
-                }
-                localStorage.setItem('retroMode', 'false');
-            } else {
-                localStorage.setItem('theme', currentTheme);
-                html.setAttribute('data-theme', 'retro');
-                if (retroToggleBtn.querySelector('span')) {
-                    retroToggleBtn.querySelector('span').textContent = '[ RETURN TO TIMELINE ]';
-                }
-                localStorage.setItem('retroMode', 'true');
-            }
-        });
-    }
-    
-    // ========================================
     // SMOOTH SCROLL FOR NAV LINKS
     // ========================================
     function initSmoothScroll() {
@@ -221,23 +179,24 @@
     // COPY EMAIL FUNCTIONALITY
     // ========================================
     function initCopyEmail() {
-        const emailLinks = document.querySelectorAll('a[href^="mailto:"]');
-        emailLinks.forEach(link => {
-            link.addEventListener('click', (e) => {
-                const email = link.getAttribute('href').replace('mailto:', '');
-                if (navigator.clipboard) {
-                    navigator.clipboard.writeText(email).then(() => {
-                        const originalText = link.textContent;
-                        link.textContent = 'E-mail copiado!';
-                        setTimeout(() => {
-                            link.textContent = originalText;
-                        }, 2000);
-                    });
-                }
+        const toast = document.getElementById('toast');
+        let timer = null;
+
+        document.querySelectorAll('a[href^="mailto:"]').forEach(link => {
+            link.addEventListener('click', () => {
+                if (!navigator.clipboard || !toast) return;
+                // Só o endereço, sem assunto/corpo; o texto e o ícone do link ficam intactos
+                const email = link.getAttribute('href').replace('mailto:', '').split('?')[0];
+                navigator.clipboard.writeText(email).then(() => {
+                    toast.textContent = 'E-mail copiado: ' + email;
+                    toast.classList.add('show');
+                    clearTimeout(timer);
+                    timer = setTimeout(() => toast.classList.remove('show'), 2500);
+                }).catch(() => {});
             });
         });
     }
-    
+
     // ========================================
     // INITIALIZE ALL
     // ========================================
@@ -245,7 +204,6 @@
         initScrollReveal();
         initActiveNavLink();
         initEyeTracker();
-        initRetroMode();
         initSmoothScroll();
         initCopyEmail();
     }

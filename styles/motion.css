@@ -1,0 +1,295 @@
+/* ========================================
+   MOVIMENTO E DETALHES
+   Mesma identidade: off-white, preto, verde-lima
+   ======================================== */
+
+/* Barra de progresso da página */
+.scroll-progress {
+    position: fixed;
+    inset: 0 0 auto 0;
+    height: 3px;
+    background: var(--accent-lime);
+    transform: scaleX(var(--progress, 0));
+    transform-origin: left;
+    z-index: 1100;
+    pointer-events: none;
+}
+
+/* Grid técnico no hero, com brilho que segue o mouse */
+.hero {
+    position: relative;
+    isolation: isolate;
+}
+
+.hero::before,
+.hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.hero::before {
+    background-image:
+        linear-gradient(var(--border-light) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border-light) 1px, transparent 1px);
+    background-size: 48px 48px;
+    -webkit-mask-image: radial-gradient(ellipse at 60% 30%, #000 0%, transparent 70%);
+    mask-image: radial-gradient(ellipse at 60% 30%, #000 0%, transparent 70%);
+}
+
+.hero::after {
+    background: radial-gradient(420px circle at var(--hx, 65%) var(--hy, 35%),
+        color-mix(in srgb, var(--accent-lime) 28%, transparent), transparent 70%);
+}
+
+/* Cursor piscando no "Olá, eu sou" */
+.intro-marker::after {
+    content: '';
+    width: 0.5em;
+    height: 1em;
+    background: currentColor;
+    animation: pisca 1s steps(1) infinite;
+}
+
+@keyframes pisca {
+    50% { opacity: 0; }
+}
+
+/* Marca-texto sob o sobrenome */
+.hero-name-line:last-child {
+    width: fit-content;
+    background: linear-gradient(var(--accent-lime), var(--accent-lime)) 0 88% / 0 0.16em no-repeat;
+    animation: fadeInUp 0.8s 0.3s ease forwards, marca 0.7s 1s ease forwards;
+}
+
+@keyframes marca {
+    to { background-size: 100% 0.16em; }
+}
+
+/* Janela de código: flutua e as linhas entram uma a uma */
+.code-window {
+    animation: flutua 6s ease-in-out infinite;
+}
+
+@keyframes flutua {
+    50% { translate: 0 -10px; }
+}
+
+.code-window .code-line {
+    opacity: 0;
+    animation: fadeInLeft 0.4s ease forwards;
+}
+
+.code-line:nth-child(1) { animation-delay: 0.8s; }
+.code-line:nth-child(2) { animation-delay: 1s; }
+.code-line:nth-child(3) { animation-delay: 1.2s; }
+.code-line:nth-child(4) { animation-delay: 1.4s; }
+.code-line:nth-child(5) { animation-delay: 1.6s; }
+.code-line:nth-child(6) { animation-delay: 1.8s; }
+
+/* Moldura deslocada atrás da foto */
+.hero-visual-composition::before {
+    content: '';
+    position: absolute;
+    top: -14px;
+    right: -14px;
+    width: 55%;
+    height: 40%;
+    background: var(--accent-lime);
+    z-index: -1;
+    transition: translate 0.4s ease;
+}
+
+.hero-col-2:hover .hero-visual-composition::before {
+    translate: 6px -6px;
+}
+
+.hero-photo {
+    transition: scale 0.6s ease;
+}
+
+.hero-col-2:hover .hero-photo {
+    scale: 1.04;
+}
+
+/* Habilidades em cascata */
+.skill-item {
+    animation: fadeInUp 0.5s ease backwards;
+    animation-delay: calc(0.5s + var(--i, 0) * 70ms);
+}
+
+.skill-item:hover .skill-icon {
+    color: var(--text-primary);
+    rotate: -10deg;
+    scale: 1.2;
+}
+
+.skill-icon {
+    transition: rotate 0.3s ease, scale 0.3s ease;
+}
+
+.hero-col-3.destaque .skill-item {
+    animation: pulso 0.7s ease;
+    animation-delay: calc(var(--i, 0) * 60ms);
+}
+
+@keyframes pulso {
+    50% { background: var(--accent-lime); color: #111411; }
+}
+
+/* Faixa de tecnologias */
+.marquee {
+    overflow: hidden;
+    background: var(--bg-dark);
+    color: var(--text-on-dark);
+    border-bottom: 1px solid var(--border-light);
+    padding: 1rem 0;
+    white-space: nowrap;
+}
+
+.marquee-track {
+    display: flex;
+    width: max-content;
+    animation: desliza 40s linear infinite;
+}
+
+.marquee:hover .marquee-track {
+    animation-play-state: paused;
+}
+
+.marquee-item {
+    font-family: 'Clash Display', 'Inter', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    padding-left: 2.5rem;
+}
+
+.marquee-item::after {
+    content: '✦';
+    color: var(--accent-lime);
+    padding-left: 2.5rem;
+}
+
+@keyframes desliza {
+    to { transform: translateX(-50%); }
+}
+
+/* Cards de projeto */
+.project-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.projects-cards .project-card {
+    opacity: 0;
+}
+
+.projects-cards.active .project-card {
+    opacity: 1;
+    animation: fadeInUp 0.6s ease backwards;
+    animation-delay: calc(var(--i, 0) * 120ms);
+}
+
+.project-card-content {
+    flex: 1;
+}
+
+.project-card-link {
+    margin-top: auto;
+    width: fit-content;
+}
+
+.project-card-placeholder {
+    background:
+        radial-gradient(240px circle at var(--mx, 80%) var(--my, 20%),
+            color-mix(in srgb, var(--accent-lime) 55%, transparent), transparent 70%),
+        linear-gradient(color-mix(in srgb, var(--text-primary) 7%, transparent) 1px, transparent 1px) 0 0 / 24px 24px,
+        linear-gradient(90deg, color-mix(in srgb, var(--text-primary) 7%, transparent) 1px, transparent 1px) 0 0 / 24px 24px,
+        var(--bg-accent-light);
+}
+
+.project-placeholder-initials {
+    font-size: 3.5rem;
+    color: var(--text-primary);
+    opacity: 0.35;
+    transition: scale 0.4s ease, opacity 0.4s ease;
+}
+
+.project-card:hover .project-placeholder-initials {
+    scale: 1.2;
+    opacity: 0.85;
+}
+
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+    list-style: none;
+    margin-bottom: 0.5rem;
+}
+
+.project-tags li {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    padding: 0.125rem 0.5rem;
+    border: 1px solid var(--border-medium);
+    color: var(--text-secondary);
+}
+
+/* Quiz chamado pelo botão "Fazer o quiz" */
+.quiz-section.destaque {
+    animation: anel 1.2s ease;
+}
+
+@keyframes anel {
+    30% { box-shadow: 0 0 0 6px var(--accent-lime); }
+}
+
+.quiz-result:not(:empty),
+.pokemon-display.visivel {
+    animation: fadeInUp 0.4s ease;
+}
+
+/* Aviso de e-mail copiado */
+.toast {
+    position: fixed;
+    left: 50%;
+    bottom: 1.5rem;
+    translate: -50% 20px;
+    padding: 0.75rem 1.25rem;
+    background: var(--bg-dark);
+    color: var(--text-on-dark);
+    border-left: 3px solid var(--accent-lime);
+    font-size: 0.875rem;
+    width: max-content;
+    max-width: calc(100vw - 2rem);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, translate 0.3s ease, visibility 0.3s;
+    z-index: 1200;
+}
+
+.toast.show {
+    opacity: 1;
+    visibility: visible;
+    translate: -50% 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .code-window .code-line {
+        opacity: 1;
+        animation: none;
+    }
+
+    .code-window,
+    .marquee-track {
+        animation: none;
+    }
+
+    .projects-cards.active .project-card {
+        animation: none;
+    }
+}

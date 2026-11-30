@@ -39,7 +39,12 @@ const menuNav = document.getElementById("menu");
 if (menuBurger && menuNav) {
     menuBurger.addEventListener("click", () => {
         menuBurger.classList.toggle("active");
-        menuNav.classList.toggle("open");
+        const aberto = menuNav.classList.toggle("open");
+        menuBurger.setAttribute("aria-expanded", String(aberto));
+    });
+
+    document.addEventListener("keydown", e => {
+        if (e.key === "Escape" && menuNav.classList.contains("open")) menuBurger.click();
     });
 
     // Fecha menu ao clicar em link
@@ -47,6 +52,7 @@ if (menuBurger && menuNav) {
         link.addEventListener("click", () => {
             menuBurger.classList.remove("active");
             menuNav.classList.remove("open");
+            menuBurger.setAttribute("aria-expanded", "false");
         });
     });
 }
@@ -210,6 +216,7 @@ if (listaProjetos) {
                 <span class="project-card-category">${projetos[i].categoria}</span>
                 <h3 class="project-card-title">${projetos[i].nome}</h3>
                 <p class="project-card-desc">${projetos[i].descricao}</p>
+                <ul class="project-tags">${projetos[i].tecnologias.map(t => `<li>${t}</li>`).join('')}</ul>
                 <a href="${projetos[i].link}" target="_blank" rel="noopener noreferrer" class="project-card-link">
                     <span>Ver projeto</span>
                     <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -242,7 +249,7 @@ async function buscarPokemon() {
     }
 
     try {
-        const resposta = await fetch(`https://pokeapi.co/api/v2/pokemon/${nome}`);
+        const resposta = await fetch(`https://pokeapi.co/api/v2/pokemon/${encodeURIComponent(nome)}`);
         if (!resposta.ok) {
             throw new Error("Não encontrado");
         }
@@ -257,18 +264,18 @@ async function buscarPokemon() {
             <img src="${imagem}" alt="${nomePokemon}" style="image-rendering:pixelated; width:64px; height:64px;"/>
             <span>O pokémon <strong>${nomePokemon}</strong> tem o tipo <strong>${tipo}</strong> e a habilidade <strong>${habilidade}</strong>.</span>
         `;
-        mostrarPoke.style.display = "flex";
+        mostrarPoke.classList.add("visivel");
         inputNomePoke.value = "";
         inputNomePoke.focus();
     } catch (erro) {
         mostrarPoke.innerHTML = `<span>Pokémon não encontrado. Verifique o nome e tente novamente.</span>`;
-        mostrarPoke.style.display = "flex";
+        mostrarPoke.classList.add("visivel");
     }
 }
 
 if (inputNomePoke) {
     inputNomePoke.addEventListener("input", () => {
-        inputNomePoke.value = inputNomePoke.value.replace(/[^a-zA-Z\-]/g, "");
+        inputNomePoke.value = inputNomePoke.value.replace(/[^a-zA-Z0-9\-]/g, "");
     });
 }
 
@@ -291,11 +298,4 @@ if (inputNomePoke) {
 
 document.addEventListener("DOMContentLoaded", () => {
     carregarDados();
-    
-    // Adiciona classe para animação de entrada
-    setTimeout(() => {
-        document.querySelectorAll('.hero-animate').forEach((el, index) => {
-            el.style.opacity = '1';
-        });
-    }, 100);
 });

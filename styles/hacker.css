@@ -1,0 +1,228 @@
+/* ========================================
+   MODO HACKER
+   Só vale com <html data-mode="hacker">, ligado pelo botão do rodapé
+   ======================================== */
+
+/* Botão (visível nos dois modos) */
+.hacker-switch {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.875rem;
+    padding: 3rem 1rem 1rem;
+    text-align: center;
+}
+
+.hacker-hint {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.hacker-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.875rem 1.5rem;
+    background: #050a05;
+    color: #39ff14;
+    border: 1px solid #39ff14;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hacker-btn:hover {
+    background: #39ff14;
+    color: #050a05;
+    box-shadow: 0 0 24px rgba(57, 255, 20, 0.55);
+}
+
+.matrix,
+.boot,
+.hacker-exit {
+    display: none;
+}
+
+/* Cores e fontes */
+html[data-mode="hacker"] {
+    --bg-primary: #020802;
+    --bg-surface: #051005;
+    --bg-dark: #000000;
+    --bg-accent-light: #06140a;
+    --accent-lime: #39ff14;
+    --text-primary: #39ff14;
+    --text-secondary: #1fbf4a;
+    --text-on-dark: #39ff14;
+    --border-light: #0f3d17;
+    --border-medium: #17662a;
+    --btn-bg-primary: #000000;
+    --btn-text-primary: #39ff14;
+    --shadow-lg: 0 0 22px rgba(57, 255, 20, 0.25);
+    color-scheme: dark;
+    background: #020802;
+}
+
+html[data-mode="hacker"] body {
+    background: transparent;
+}
+
+html[data-mode="hacker"] *:not(.material-icons) {
+    font-family: 'Share Tech Mono', 'JetBrains Mono', monospace !important;
+}
+
+html[data-mode="hacker"] :is(h1, h2, .hero-name-line, .module-title, .quiz-title, .project-card-title, .footer-logo, .logo-monogram, .marquee-item, .project-placeholder-initials) {
+    font-family: 'VT323', monospace !important;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    text-shadow: 0 0 8px rgba(57, 255, 20, 0.6);
+}
+
+html[data-mode="hacker"] ::selection {
+    background: #39ff14;
+    color: #000;
+}
+
+/* Prompt de terminal nos textos */
+html[data-mode="hacker"] .section-label::before { content: '[ '; }
+html[data-mode="hacker"] .section-label::after { content: ' ]'; }
+html[data-mode="hacker"] .section-title::before { content: '> '; }
+html[data-mode="hacker"] .nav-link::before { content: './'; opacity: 0.6; }
+html[data-mode="hacker"] .skills-title-small::before { content: '# '; }
+
+html[data-mode="hacker"] .section-title::after {
+    content: '_';
+    animation: pisca 1s steps(1) infinite;
+}
+
+html[data-mode="hacker"] .hero-name-line:last-child {
+    background: none;
+}
+
+html[data-mode="hacker"] .hero-name-line:last-child::after {
+    content: '_';
+    animation: pisca 1s steps(1) infinite;
+}
+
+/* Componentes */
+html[data-mode="hacker"] :is(.btn-primary, .cv-link, .intro-marker, .btn-contact, .btn-light, .btn-dark) {
+    border: 1px solid #39ff14;
+    box-shadow: 0 0 10px rgba(57, 255, 20, 0.3);
+}
+
+html[data-mode="hacker"] :is(.cv-link, .intro-marker, .btn-contact) {
+    color: #000;
+}
+
+html[data-mode="hacker"] .btn-primary:hover {
+    color: #000;
+}
+
+html[data-mode="hacker"] .btn-contact::before {
+    background-color: #9dff8a;
+}
+
+html[data-mode="hacker"] .btn-dark:hover {
+    color: #000;
+}
+
+html[data-mode="hacker"] .contact-text {
+    color: var(--text-secondary);
+}
+
+html[data-mode="hacker"] .contact-banner {
+    border-block: 1px solid var(--border-medium);
+}
+
+html[data-mode="hacker"] .social-link:hover {
+    color: #000;
+}
+
+html[data-mode="hacker"] .hero-photo {
+    filter: grayscale(1) sepia(1) hue-rotate(65deg) saturate(3.5) brightness(0.8) contrast(1.15);
+}
+
+html[data-mode="hacker"] .code-window .code-window-body span {
+    color: #39ff14;
+}
+
+html[data-mode="hacker"] :is(.project-card, .skill-item, .module-pokemon, .module-dev-profile, .quiz-section, .code-window, .hero-photo-container) {
+    border-color: var(--border-medium);
+}
+
+html[data-mode="hacker"] .quiz-result:not(:empty) {
+    background: #000;
+    border-color: var(--border-medium);
+}
+
+html[data-mode="hacker"] .quiz-btn .material-icons,
+html[data-mode="hacker"] .skill-icon {
+    color: #39ff14;
+}
+
+html[data-mode="hacker"] .skill-item:hover .skill-name {
+    text-shadow: 0 0 8px #39ff14;
+}
+
+/* Chuva de caracteres atrás do conteúdo */
+html[data-mode="hacker"] .matrix {
+    display: block;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    opacity: 0.28;
+    pointer-events: none;
+}
+
+/* Scanlines de monitor antigo */
+html[data-mode="hacker"] body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(to bottom, transparent 0 2px, rgba(0, 0, 0, 0.22) 2px 4px);
+    pointer-events: none;
+    z-index: 1300;
+}
+
+/* Tela de boot */
+.boot.running {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 1400;
+    padding: clamp(1.5rem, 6vw, 4rem);
+    background: #000;
+    color: #39ff14;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.boot pre {
+    font-family: 'VT323', monospace;
+    font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+    line-height: 1.5;
+    white-space: pre-wrap;
+}
+
+/* Saída rápida, sem precisar voltar ao rodapé */
+html[data-mode="hacker"] .hacker-exit {
+    display: block;
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 1200;
+    padding: 0.5rem 0.875rem;
+    font-size: 0.8rem;
+    background: #000;
+    color: #39ff14;
+    border: 1px solid #39ff14;
+    cursor: pointer;
+}
+
+html[data-mode="hacker"] .hacker-exit:hover {
+    background: #39ff14;
+    color: #000;
+}
