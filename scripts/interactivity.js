@@ -1,6 +1,6 @@
 // ========================================
 // INTERACTIVITY UPGRADE - Gabriel Krull Portfolio
-// Animações, Eye Tracker, Navegação
+// Animações e Navegação
 // ========================================
 
 (function() {
@@ -68,90 +68,6 @@
     }
 
     // ========================================
-    // EYE TRACKER - Inspired by hancore.dev
-    // ========================================
-    function initEyeTracker() {
-        if (prefersReducedMotion || window.innerWidth < 968) {
-            return;
-        }
-        
-        const eyeTracker = document.getElementById('eyeTracker');
-        const heroVisualTrigger = document.getElementById('hero-visual-trigger');
-        
-        if (!eyeTracker || !heroVisualTrigger) {
-            return;
-        }
-        
-        let mouseX = 0, mouseY = 0;
-        let currentX = 0, currentY = 0;
-        let isInZone = false;
-        let animationId = null;
-        
-        heroVisualTrigger.addEventListener('mouseenter', () => {
-            isInZone = true;
-            eyeTracker.classList.add('active');
-            if (!animationId) {
-                startTracking();
-            }
-        });
-        
-        heroVisualTrigger.addEventListener('mouseleave', () => {
-            isInZone = false;
-            eyeTracker.classList.remove('active');
-            if (animationId) {
-                cancelAnimationFrame(animationId);
-                animationId = null;
-            }
-        });
-        
-        document.addEventListener('mousemove', (e) => {
-            mouseX = e.clientX;
-            mouseY = e.clientY;
-        });
-        
-        function startTracking() {
-            function updateEye() {
-                if (!isInZone) {
-                    if (animationId) {
-                        cancelAnimationFrame(animationId);
-                        animationId = null;
-                    }
-                    return;
-                }
-                
-                const rect = eyeTracker.getBoundingClientRect();
-                const eyeCenterX = rect.left + rect.width / 2;
-                const eyeCenterY = rect.top + rect.height / 2;
-                
-                const dx = mouseX - eyeCenterX;
-                const dy = mouseY - eyeCenterY;
-                
-                currentX += dx * 0.15;
-                currentY += dy * 0.15;
-                
-                // Limit movement
-                const maxDist = 20;
-                const dist = Math.sqrt(currentX * currentX + currentY * currentY);
-                if (dist > maxDist) {
-                    currentX = (currentX / dist) * maxDist;
-                    currentY = (currentY / dist) * maxDist;
-                }
-                
-                eyeTracker.style.left = (mouseX - dx * 0.3) + currentX * 0.5 + 'px';
-                eyeTracker.style.top = (mouseY - dy * 0.3) + currentY * 0.5 + 'px';
-                
-                animationId = requestAnimationFrame(updateEye);
-            }
-            updateEye();
-        }
-        
-        // Initialize position
-        const triggerRect = heroVisualTrigger.getBoundingClientRect();
-        eyeTracker.style.left = triggerRect.left + triggerRect.width / 2 + 'px';
-        eyeTracker.style.top = triggerRect.top + triggerRect.height / 2 + 'px';
-    }
-    
-    // ========================================
     // SMOOTH SCROLL FOR NAV LINKS
     // ========================================
     function initSmoothScroll() {
@@ -203,7 +119,6 @@
     function init() {
         initScrollReveal();
         initActiveNavLink();
-        initEyeTracker();
         initSmoothScroll();
         initCopyEmail();
     }

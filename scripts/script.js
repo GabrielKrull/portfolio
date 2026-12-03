@@ -6,27 +6,22 @@ const btnTema = document.getElementById('modoClaroEscuro');
 const htmlEl = document.documentElement;
 
 if (btnTema) {
-    // Verifica tema salvo ou usa light como padrão
-    const temaSalvo = localStorage.getItem('theme') || 'light';
-    htmlEl.setAttribute('data-theme', temaSalvo);
-    
-    // Atualiza ícone
     const icon = btnTema.querySelector('.material-icons');
-    if (icon) {
-        icon.textContent = temaSalvo === 'light' ? 'dark_mode' : 'light_mode';
+
+    function atualizarBotaoTema() {
+        const escuro = htmlEl.getAttribute('data-theme') === 'dark';
+        icon.textContent = escuro ? 'light_mode' : 'dark_mode';
+        btnTema.setAttribute('aria-label', escuro ? 'Ativar tema claro' : 'Ativar tema escuro');
     }
-    
+
     btnTema.addEventListener('click', () => {
-        const isLight = htmlEl.getAttribute('data-theme') === 'light';
-        const novoTema = isLight ? 'dark' : 'light';
-        
+        const novoTema = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
         htmlEl.setAttribute('data-theme', novoTema);
         localStorage.setItem('theme', novoTema);
-        
-        if (icon) {
-            icon.textContent = novoTema === 'light' ? 'dark_mode' : 'light_mode';
-        }
+        atualizarBotaoTema();
     });
+
+    atualizarBotaoTema();
 }
 
 // ========================================
@@ -186,11 +181,12 @@ let projetos = [
         link: "https://github.com/GabrielKrull/sistemadefilmeserielivro"
     },
     {
-        nome: "Qualidade de Software",
-        categoria: "SITE EDUCACIONAL",
-        descricao: "Site simples para testes de qualidade de software, com HTML, CSS e JavaScript.",
-        tecnologias: ["HTML", "CSS", "JavaScript"],
-        link: "https://github.com/GabrielKrull/Trabalho-Qualidade-de-software"
+        nome: "ResET",
+        categoria: "APLICAÇÃO WEB",
+        descricao: "Espaço privado para conversar com seu grupo, rever mensagens e se encontrar por voz, com acesso por convite.",
+        tecnologias: ["Chat", "Sala de voz", "Cloudflare Workers"],
+        link: "https://reset-api.bielpoow.workers.dev/",
+        imagem: "img/reset-app.png"
     }
 ];
 
@@ -203,9 +199,11 @@ if (listaProjetos) {
         card.classList.add("project-card");
         card.innerHTML = `
             <div class="project-card-image">
-                <div class="project-card-placeholder">
+                ${projetos[i].imagem
+                    ? `<img src="${projetos[i].imagem}" alt="Tela do ${projetos[i].nome}" class="project-card-shot" loading="lazy">`
+                    : `<div class="project-card-placeholder">
                     <span class="project-placeholder-initials">${projetos[i].nome.substring(0, 2).toUpperCase()}</span>
-                </div>
+                </div>`}
                 <a href="${projetos[i].link}" target="_blank" rel="noopener noreferrer" class="project-card-arrow" aria-label="Ver projeto ${projetos[i].nome}">
                     <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M6.75 11.25L11.25 6.75M11.25 6.75H6.75M11.25 6.75V11.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
