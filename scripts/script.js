@@ -183,7 +183,7 @@ let projetos = [
     {
         nome: "ResET",
         categoria: "APLICAÇÃO WEB",
-        descricao: "Espaço privado para conversar com seu grupo, rever mensagens e se encontrar por voz, com acesso por convite.",
+        descricao: "Um espaço privado que criei para mim e meus amigos conversarmos, trocarmos mensagens e nos encontrarmos por voz. O acesso é restrito ao nosso grupo e somente por convite.",
         tecnologias: ["Chat", "Sala de voz", "Cloudflare Workers"],
         link: "https://reset-api.bielpoow.workers.dev/",
         imagem: "img/reset-app.png"
