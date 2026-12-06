@@ -25,27 +25,27 @@
       "tecnologias": ["Python", "Tkinter", "SQLite", "fpdf2"],
       "conhecimentos": "VsCode, Git, GitHub, pip, PyInstaller",
       "link": "https://github.com/GabrielKrull/EstaciON",
-      "image": null
+      "image": "img/estacion-app.png"
     },
     {
       "id": 2,
-      "nome": "M&G Energia",
-      "categoria": "SITE INSTITUCIONAL",
-      "descricao": "Site para uma empresa de energia, com HTML, CSS e JavaScript, focado em apresentação institucional.",
-      "tecnologias": ["HTML", "CSS", "JavaScript"],
-      "conhecimentos": "VsCode, Git, GitHub",
-      "link": "https://github.com/GabrielKrull/M-G-Energia",
-      "image": null
+      "nome": "FrameForge",
+      "categoria": "APLICAÇÃO DESKTOP",
+      "descricao": "Aplicativo nativo para Windows que recebe vídeo e áudio de placas de captura HDMI por USB, com preview de baixa latência, diagnóstico de FPS e saída por câmera virtual para o OBS Studio.",
+      "tecnologias": ["C++", "Windows", "OBS Studio"],
+      "conhecimentos": "",
+      "link": "https://github.com/GabrielKrull/FrameForge",
+      "image": "img/frameforge-app.webp"
     },
     {
       "id": 3,
-      "nome": "Sistema de catalogar filmes, seriados e livros",
-      "categoria": "SISTEMA CONSOLE",
-      "descricao": "Sistema para catalogar filmes, seriados e livros, desenvolvido em Python com foco em organização e lógica.",
-      "tecnologias": ["Python"],
-      "conhecimentos": "VsCode, Modularização, Hierarquia",
-      "link": "https://github.com/GabrielKrull/sistemadefilmeserielivro",
-      "image": null
+      "nome": "Agência Dany Beer",
+      "categoria": "LANDING PAGE",
+      "descricao": "Landing page do ponto parceiro de logística do Mercado Livre Dany Beer Conveniência, com retirada de compras, despacho de vendas e devoluções.",
+      "tecnologias": ["React", "Vite", "JavaScript"],
+      "conhecimentos": "",
+      "link": "https://github.com/GabrielKrull/Agencia-Dany-Beer",
+      "image": "img/dany-beer-site.png"
     },
     {
       "id": 4,

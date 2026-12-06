@@ -164,21 +164,25 @@ let projetos = [
         categoria: "APLICAÇÃO DESKTOP",
         descricao: "Aplicação desktop feita para controle de estacionamento, com interface gráfica, banco de dados e gerador de relatórios.",
         tecnologias: ["Python", "Tkinter", "SQLite", "fpdf2"],
-        link: "https://github.com/GabrielKrull/EstaciON"
+        link: "https://github.com/GabrielKrull/EstaciON",
+        imagem: "img/estacion-app.png",
+        posicao: "left top"
     },
     {
-        nome: "M&G Energia",
-        categoria: "SITE INSTITUCIONAL",
-        descricao: "Site para uma empresa de energia, com HTML, CSS e JavaScript, focado em apresentação institucional.",
-        tecnologias: ["HTML", "CSS", "JavaScript"],
-        link: "https://github.com/GabrielKrull/M-G-Energia"
+        nome: "FrameForge",
+        categoria: "APLICAÇÃO DESKTOP",
+        descricao: "Aplicativo nativo para Windows que recebe vídeo e áudio de placas de captura HDMI por USB, com preview de baixa latência, diagnóstico de FPS e saída por câmera virtual para o OBS Studio.",
+        tecnologias: ["C++", "Windows", "OBS Studio"],
+        link: "https://github.com/GabrielKrull/FrameForge",
+        imagem: "img/frameforge-app.webp"
     },
     {
-        nome: "Sistema de catalogar filmes, seriados e livros",
-        categoria: "SISTEMA CONSOLE",
-        descricao: "Sistema para catalogar filmes, seriados e livros, desenvolvido em Python com foco em organização e lógica.",
-        tecnologias: ["Python"],
-        link: "https://github.com/GabrielKrull/sistemadefilmeserielivro"
+        nome: "Agência Dany Beer",
+        categoria: "LANDING PAGE",
+        descricao: "Landing page do ponto parceiro de logística do Mercado Livre Dany Beer Conveniência, com retirada de compras, despacho de vendas e devoluções.",
+        tecnologias: ["React", "Vite", "JavaScript"],
+        link: "https://github.com/GabrielKrull/Agencia-Dany-Beer",
+        imagem: "img/dany-beer-site.png"
     },
     {
         nome: "ResET",
@@ -200,7 +204,7 @@ if (listaProjetos) {
         card.innerHTML = `
             <div class="project-card-image">
                 ${projetos[i].imagem
-                    ? `<img src="${projetos[i].imagem}" alt="Tela do ${projetos[i].nome}" class="project-card-shot" loading="lazy">`
+                    ? `<img src="${projetos[i].imagem}" alt="Tela do ${projetos[i].nome}" class="project-card-shot" loading="lazy"${projetos[i].posicao ? ` style="object-position:${projetos[i].posicao}"` : ''}>`
                     : `<div class="project-card-placeholder">
                     <span class="project-placeholder-initials">${projetos[i].nome.substring(0, 2).toUpperCase()}</span>
                 </div>`}
