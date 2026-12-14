@@ -58,14 +58,4 @@
         link.addEventListener('click', () => destacar(document.getElementById('habilidades')));
     });
 
-    // Botão "Fazer o quiz"
-    const btnPerfil = document.getElementById('btn-ver-perfil');
-    if (btnPerfil) {
-        btnPerfil.addEventListener('click', () => {
-            const quiz = document.getElementById('quiz');
-            quiz.scrollIntoView({ behavior: reduzMovimento ? 'auto' : 'smooth', block: 'center' });
-            destacar(quiz);
-            document.getElementById('btn-visual').focus({ preventScroll: true });
-        });
-    }
 })();

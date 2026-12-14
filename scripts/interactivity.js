@@ -44,7 +44,7 @@
     // ACTIVE NAV LINK ON SCROLL
     // ========================================
     function initActiveNavLink() {
-        const sections = ['inicio', 'projetos', 'sobre', 'contato']
+        const sections = ['inicio', 'projetos', 'sobre', 'curriculo', 'contato']
             .map(id => document.getElementById(id))
             .filter(Boolean);
         const navLinks = document.querySelectorAll('.nav-link');

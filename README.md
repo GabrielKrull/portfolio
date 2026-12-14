@@ -1,12 +1,12 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:7703fc,100:a14fff&height=200&section=header&text=Gabriel%20Alves%20Krull&fontSize=45&fontColor=fff&animation=fadeIn&fontAlignY=38&desc=%20%7C%20Desenvolvedor%20Full-Stack%20%7C%20&descAlignY=55&descSize=16" />
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:7703fc,100:a14fff&height=200&section=header&text=Gabriel%20Alves%20Krull&fontSize=45&fontColor=fff&animation=fadeIn&fontAlignY=38&desc=%20%7C%20Desenvolvedor%20J%C3%BAnior%20%7C%20&descAlignY=55&descSize=16" />
 
 </div>
 
 <div align="center">
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/gabriel-alves-krull-29b76636a/)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/gabrielkrull/)
 [![Gmail](https://img.shields.io/badge/Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:bielpoow@gmail.com)
 [![Portfolio](https://img.shields.io/badge/Portfolio-6C63FF?style=for-the-badge&logo=firefox&logoColor=white)](https://gabrielkrull.github.io/portfolio/)
 [![GitHub](https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/GabrielKrull)
@@ -34,7 +34,6 @@ Este é meu **portfólio pessoal** — um espaço onde apresento quem eu sou, mi
 
 - 🧑‍💻 Apresentação profissional com foto e bio
 - 🎨 Tema claro/escuro com alternância dinâmica
-- ⚡ Quiz interativo "Descubra seu perfil dev"
 - 🗂️ Seção de projetos com cards dinâmicos
 - 📅 Timeline de formação acadêmica
 - 📱 Layout responsivo para todos os dispositivos
@@ -55,7 +54,7 @@ Este é meu **portfólio pessoal** — um espaço onde apresento quem eu sou, mi
 |---|---|
 | **HTML5** | Estrutura semântica da página |
 | **CSS3** | Estilos, animações e modo dark/light |
-| **JavaScript** | Interatividade, dados dinâmicos e quiz |
+| **JavaScript** | Interatividade e dados dinâmicos |
 | **Google Fonts** | Ícones via Material Icons |
 
 ---
@@ -79,9 +78,6 @@ portfolio/
 
 ### 🌗 Tema Dinâmico
 Alternância entre modo **claro** e **escuro** com um clique, sem reload de página.
-
-### 🎯 Quiz de Perfil Dev
-Descubra se você tem mais perfil de dev **visual** (front-end focado em design) ou **lógico** (back-end e dados). Interativo e divertido!
 
 ### 📊 Timeline Acadêmica
 Datas de formatura e ingresso renderizadas dinamicamente via JavaScript — sempre atualizadas.
@@ -147,7 +143,7 @@ Quer trocar uma ideia, propor uma colaboração ou só bater um papo sobre tecno
 
 | Canal | Link |
 |---|---|
-| 💼 LinkedIn | [gabriel-alves-krull](https://www.linkedin.com/in/gabriel-alves-krull-29b76636a/) |
+| 💼 LinkedIn | [gabrielkrull](https://www.linkedin.com/in/gabrielkrull/) |
 | 📧 E-mail | [bielpoow@gmail.com](mailto:bielpoow@gmail.com) |
 | 🌐 Portfólio | [gabrielkrull.github.io/portfolio](https://gabrielkrull.github.io/portfolio/) |
 

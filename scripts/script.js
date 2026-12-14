@@ -53,23 +53,6 @@ if (menuBurger && menuNav) {
 }
 
 // ========================================
-// DADOS PESSOAIS
-// ========================================
-
-function carregarDados() {
-    const tituloProfissional = document.getElementById("tituloProfissional");
-    const minhaBio = document.getElementById("minhaBio");
-    
-    if (tituloProfissional) {
-        tituloProfissional.textContent = "Desenvolvedor Frontend apaixonado por transformar ideias em experiências digitais incríveis.";
-    }
-    
-    if (minhaBio) {
-        minhaBio.textContent = "Apaixonado por tecnologia, desenvolvimento de software e criação de soluções que unem design e lógica.";
-    }
-}
-
-// ========================================
 // HABILIDADES
 // ========================================
 
@@ -97,60 +80,6 @@ if (listaHabilidades) {
             <span class="skill-name">${habilidades[i]}</span>
         `;
         listaHabilidades.appendChild(skillItem);
-    }
-}
-
-// ========================================
-// QUIZ DE PERFIL DEV
-// ========================================
-
-const btnVisual = document.getElementById("btn-visual");
-const btnLogica = document.getElementById("btn-logica");
-const resultadoQuiz = document.getElementById("resultado-quiz");
-
-let pontosFront = 0;
-let pontosBack = 0;
-
-if (btnVisual) {
-    btnVisual.addEventListener("click", () => {
-        pontosFront++;
-        exibirPerfil();
-    });
-}
-
-if (btnLogica) {
-    btnLogica.addEventListener("click", () => {
-        pontosBack++;
-        exibirPerfil();
-    });
-}
-
-function exibirPerfil() {
-    if (!resultadoQuiz) return;
-    
-    resultadoQuiz.className = "quiz-result";
-    
-    if (pontosFront > pontosBack) {
-        resultadoQuiz.classList.add("front-end");
-        resultadoQuiz.innerHTML = `
-            <strong>✨ Você tem perfil Front-End!</strong><br><br>
-            Você curte criar interfaces, trabalhar com cores, layouts e a experiência do usuário.<br>
-            <strong>Tecnologias pra você:</strong> HTML, CSS, JavaScript, React, Vue.
-        `;
-    } else if (pontosBack > pontosFront) {
-        resultadoQuiz.classList.add("back-end");
-        resultadoQuiz.innerHTML = `
-            <strong>⚙️ Você tem perfil Back-End!</strong><br><br>
-            Você curte resolver problemas complexos, trabalhar com dados e fazer a mágica acontecer nos bastidores.<br>
-            <strong>Tecnologias pra você:</strong> Node.js, Python, SQL, bancos de dados.
-        `;
-    } else {
-        resultadoQuiz.classList.add("full-stack");
-        resultadoQuiz.innerHTML = `
-            <strong>🚀 Você tem perfil Full Stack!</strong><br><br>
-            Você curte tanto o visual quanto a lógica — o melhor dos dois mundos.<br>
-            <strong>Tecnologias pra você:</strong> HTML, CSS, JavaScript, Node.js, Python, bancos de dados.
-        `;
     }
 }
 
@@ -230,74 +159,3 @@ if (listaProjetos) {
         listaProjetos.appendChild(card);
     }
 }
-
-// ========================================
-// BUSCA DE POKÉMON
-// ========================================
-
-const inputNomePoke = document.getElementById("inputNomePoke");
-const btnEnviarPoke = document.getElementById("btnEnviarPoke");
-const mostrarPoke = document.getElementById("mostrarPoke");
-
-async function buscarPokemon() {
-    if (!inputNomePoke || !mostrarPoke) return;
-    
-    const nome = inputNomePoke.value.trim().toLowerCase();
-
-    if (!nome) {
-        inputNomePoke.classList.add("input-erro");
-        setTimeout(() => inputNomePoke.classList.remove("input-erro"), 600);
-        return;
-    }
-
-    try {
-        const resposta = await fetch(`https://pokeapi.co/api/v2/pokemon/${encodeURIComponent(nome)}`);
-        if (!resposta.ok) {
-            throw new Error("Não encontrado");
-        }
-        const dados = await resposta.json();
-        
-        const nomePokemon = dados.name;
-        const tipo = dados.types[0].type.name;
-        const habilidade = dados.abilities[1]?.ability.name ?? dados.abilities[0].ability.name;
-        const imagem = dados.sprites.front_default;
-
-        mostrarPoke.innerHTML = `
-            <img src="${imagem}" alt="${nomePokemon}" style="image-rendering:pixelated; width:64px; height:64px;"/>
-            <span>O pokémon <strong>${nomePokemon}</strong> tem o tipo <strong>${tipo}</strong> e a habilidade <strong>${habilidade}</strong>.</span>
-        `;
-        mostrarPoke.classList.add("visivel");
-        inputNomePoke.value = "";
-        inputNomePoke.focus();
-    } catch (erro) {
-        mostrarPoke.innerHTML = `<span>Pokémon não encontrado. Verifique o nome e tente novamente.</span>`;
-        mostrarPoke.classList.add("visivel");
-    }
-}
-
-if (inputNomePoke) {
-    inputNomePoke.addEventListener("input", () => {
-        inputNomePoke.value = inputNomePoke.value.replace(/[^a-zA-Z0-9\-]/g, "");
-    });
-}
-
-if (btnEnviarPoke) {
-    btnEnviarPoke.addEventListener("click", buscarPokemon);
-}
-
-if (inputNomePoke) {
-    inputNomePoke.addEventListener("keydown", e => {
-        if (e.key === "Enter") {
-            e.preventDefault();
-            buscarPokemon();
-        }
-    });
-}
-
-// ========================================
-// INICIALIZAÇÃO
-// ========================================
-
-document.addEventListener("DOMContentLoaded", () => {
-    carregarDados();
-});

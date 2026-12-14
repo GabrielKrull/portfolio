@@ -1,0 +1,213 @@
+/* ========================================
+   CONQUISTAS
+   ======================================== */
+
+.conquistas-botao {
+    position: fixed;
+    left: 1rem;
+    bottom: 1rem;
+    z-index: 900;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.5rem 0.875rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    font-weight: 600;
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    border: 1px solid var(--border-medium);
+    box-shadow: var(--shadow-lg);
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.conquistas-botao:hover {
+    background: var(--accent-lime);
+    border-color: var(--accent-lime);
+    color: #111411;
+}
+
+.conquistas-botao .material-icons {
+    font-size: 1.25rem;
+}
+
+.conquistas-painel {
+    position: fixed;
+    left: 1rem;
+    bottom: 4.75rem;
+    z-index: 901;
+    width: min(360px, calc(100vw - 2rem));
+    max-height: calc(100vh - 10rem);
+    max-height: calc(100dvh - 10rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 1.25rem;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-medium);
+    box-shadow: var(--shadow-lg);
+}
+
+.conquistas-painel[hidden] {
+    display: none;
+}
+
+.conquistas-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.conquistas-titulo {
+    font-size: 1.375rem;
+}
+
+.conquistas-fechar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background: transparent;
+    color: var(--text-primary);
+    border: 1px solid var(--border-medium);
+    cursor: pointer;
+}
+
+.conquistas-fechar .material-icons {
+    font-size: 1.1rem;
+}
+
+.conquistas-resumo {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-top: 0.25rem;
+}
+
+.conquistas-barra {
+    height: 6px;
+    margin: 0.5rem 0 1rem;
+    background: var(--border-light);
+}
+
+.conquistas-barra span {
+    display: block;
+    height: 100%;
+    background: var(--accent-lime);
+    transition: width 0.4s ease;
+}
+
+.conquistas-lista {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.conquista {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.625rem 0.75rem;
+    border: 1px dashed var(--border-medium);
+    color: var(--text-secondary);
+}
+
+.conquista > .material-icons {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    font-size: 1.15rem;
+    border: 1px solid var(--border-medium);
+}
+
+.conquista strong,
+.conquista div span {
+    display: block;
+    line-height: 1.4;
+}
+
+.conquista strong {
+    font-size: 0.9rem;
+}
+
+.conquista div span {
+    font-size: 0.8rem;
+}
+
+.conquista.feita {
+    border-style: solid;
+    border-color: var(--accent-lime);
+    color: var(--text-primary);
+}
+
+.conquista.feita > .material-icons {
+    background: var(--accent-lime);
+    border-color: var(--accent-lime);
+    color: #111411;
+}
+
+.conquistas-zerar {
+    display: block;
+    margin: 1rem auto 0;
+    padding: 0.375rem;
+    font-size: 0.8rem;
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.conquistas-aviso {
+    position: fixed;
+    left: 1rem;
+    bottom: 4.75rem;
+    z-index: 1250;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    max-width: calc(100vw - 2rem);
+    padding: 0.75rem 1.25rem 0.75rem 0.875rem;
+    background: var(--bg-dark);
+    color: var(--text-on-dark);
+    border: 1px solid var(--accent-lime);
+    box-shadow: var(--shadow-lg);
+    opacity: 0;
+    visibility: hidden;
+    translate: -20px 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease, translate 0.3s ease, visibility 0.3s;
+}
+
+.conquistas-aviso.visivel-aviso {
+    opacity: 1;
+    visibility: visible;
+    translate: 0 0;
+}
+
+.conquistas-aviso .material-icons {
+    font-size: 1.75rem;
+    color: var(--accent-lime);
+}
+
+.conquistas-aviso div span,
+.conquistas-aviso strong {
+    display: block;
+    line-height: 1.4;
+}
+
+.conquistas-aviso div span {
+    font-size: 0.75rem;
+    opacity: 0.75;
+}
+
+/* Espaço para o botão não cobrir o fim do rodapé */
+.footer {
+    padding-bottom: 5rem;
+}

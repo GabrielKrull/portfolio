@@ -72,7 +72,7 @@ html[data-mode="hacker"] *:not(.material-icons) {
     font-family: 'Share Tech Mono', 'JetBrains Mono', monospace !important;
 }
 
-html[data-mode="hacker"] :is(h1, h2, .hero-name-line, .module-title, .quiz-title, .project-card-title, .footer-logo, .logo-monogram, .marquee-item, .project-placeholder-initials) {
+html[data-mode="hacker"] :is(h1, h2, .hero-name-line, .module-title, .resume-heading,.project-card-title, .footer-logo, .logo-monogram, .marquee-item, .project-placeholder-initials) {
     font-family: 'VT323', monospace !important;
     font-weight: 400;
     letter-spacing: 0.02em;
@@ -106,7 +106,7 @@ html[data-mode="hacker"] .hero-name-line:last-child::after {
 }
 
 /* Componentes */
-html[data-mode="hacker"] :is(.btn-primary, .cv-link, .intro-marker, .btn-contact, .btn-light, .btn-dark) {
+html[data-mode="hacker"] :is(.btn-primary, .cv-link, .intro-marker, .btn-contact, .btn-dark) {
     border: 1px solid #39ff14;
     box-shadow: 0 0 10px rgba(57, 255, 20, 0.3);
 }
@@ -147,16 +147,10 @@ html[data-mode="hacker"] .code-window .code-window-body span {
     color: #39ff14;
 }
 
-html[data-mode="hacker"] :is(.project-card, .skill-item, .module-pokemon, .module-dev-profile, .quiz-section, .code-window, .hero-photo-container) {
+html[data-mode="hacker"] :is(.project-card, .skill-item, .module-pokemon, .poke-card, .poke-request, .code-window,.hero-photo-container, .resume-block) {
     border-color: var(--border-medium);
 }
 
-html[data-mode="hacker"] .quiz-result:not(:empty) {
-    background: #000;
-    border-color: var(--border-medium);
-}
-
-html[data-mode="hacker"] .quiz-btn .material-icons,
 html[data-mode="hacker"] .skill-icon {
     color: #39ff14;
 }
